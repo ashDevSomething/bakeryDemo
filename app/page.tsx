@@ -20,7 +20,7 @@ export default function HomePage() {
           <h1 className="t-display" style={{ color: 'var(--on-dark)', maxWidth: '15ch' }}>
             <span className="rise-mask" data-hero="right" style={{ willChange: 'transform' }}><span className="rise rise-1">Baked</span></span>
             <span className="rise-mask" data-hero="right" style={{ willChange: 'transform' }}><span className="rise rise-2">before</span></span>
-            <span className="rise-mask" data-hero="left" style={{ willChange: 'transform' }}><span className="rise rise-3 italic honey">the sun.</span></span>
+            <span className="rise-mask" data-hero="left" style={{ willChange: 'transform' }}><span className="rise rise-3 italic honey">the moon.</span></span>
           </h1>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', marginTop: '44px' }}>
