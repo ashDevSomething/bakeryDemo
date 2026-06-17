@@ -219,15 +219,20 @@ a, button, input, textarea { cursor: none; }
 .clip-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease); }
 .clip-reveal.visible { clip-path: inset(0 0 0 0); }
 
-/* ── Hero word rise ───────────────────────────────────── */
+/* ── Hero word rise (fast on-load intro) ──────────────── */
 @keyframes rise { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: translateY(0); } }
 .rise-mask { overflow: hidden; display: block; }
-.rise { display: block; opacity: 0; animation: rise 1.15s var(--ease) forwards; }
-.rise-1 { animation-delay: .15s; } .rise-2 { animation-delay: .30s; }
-.rise-3 { animation-delay: .45s; } .rise-4 { animation-delay: .60s; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.rise { display: block; opacity: 0; animation: rise .5s var(--ease) forwards; }
+.rise-1 { animation-delay: .04s; } .rise-2 { animation-delay: .10s; }
+.rise-3 { animation-delay: .16s; } .rise-4 { animation-delay: .22s; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 .fade-up { opacity: 0; animation: fadeUp 1s var(--ease) forwards; }
 .fade-up.delay { animation-delay: .8s; }
+
+/* fast intro variant for the hero (appears almost immediately on load) */
+.intro { opacity: 0; animation: fadeUp .45s var(--ease) forwards; }
+.intro-d4 { animation-delay: .22s; }
 
 /* ── Media / image zoom ───────────────────────────────── */
 .media { position: relative; overflow: hidden; }

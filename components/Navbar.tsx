@@ -23,11 +23,19 @@ export default function Navbar() {
   const transparent = isHome && !scrolled;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      // On the home page, stay transparent over the whole dark hero sequence and
+      // only turn solid once the first light section reaches the nav.
+      if (isHome) {
+        const trigger = document.getElementById('nav-trigger');
+        if (trigger) { setScrolled(trigger.getBoundingClientRect().top <= 80); return; }
+      }
+      setScrolled(window.scrollY > 40);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isHome]);
 
   const fg = transparent ? 'var(--on-dark)' : 'var(--ink)';
 

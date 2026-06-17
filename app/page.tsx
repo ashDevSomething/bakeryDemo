@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { products } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
+import HeroSequence from '@/components/HeroSequence';
 
 export default function HomePage() {
   const featured = [products[5], products[9], products[10]]; // sourdough, croissant, macarons
@@ -9,32 +10,25 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* ── HERO ─────────────────────────────────────────── */}
-      <section style={{ position: 'relative', minHeight: '100svh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
-        <Image
-          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=2000&h=1300&fit=crop&q=85"
-          alt="Fresh sourdough" fill priority sizes="100vw"
-          style={{ objectFit: 'cover' }}
-        />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(27,21,18,0.55) 0%, rgba(27,21,18,0.18) 32%, rgba(27,21,18,0.45) 70%, rgba(27,21,18,0.92) 100%)' }} />
-
+      {/* ── HERO (scroll-driven image sequence) ──────────── */}
+      <HeroSequence>
         <div className="wrap" style={{ position: 'relative', paddingBottom: 'clamp(48px, 7vw, 96px)', paddingTop: '140px', width: '100%' }}>
-          <p className="eyebrow fade-up" style={{ color: 'var(--honey-lite)', marginBottom: '28px' }}>
+          <p className="eyebrow intro" style={{ color: 'var(--honey-lite)', marginBottom: '28px' }}>
             Artisan bakehouse · Est. 2010
           </p>
 
           <h1 className="t-display" style={{ color: 'var(--on-dark)', maxWidth: '15ch' }}>
-            <span className="rise-mask"><span className="rise rise-1">Baked</span></span>
-            <span className="rise-mask"><span className="rise rise-2">before</span></span>
-            <span className="rise-mask"><span className="rise rise-3 italic honey">the sun.</span></span>
+            <span className="rise-mask" data-hero="right" style={{ willChange: 'transform' }}><span className="rise rise-1">Baked</span></span>
+            <span className="rise-mask" data-hero="right" style={{ willChange: 'transform' }}><span className="rise rise-2">before</span></span>
+            <span className="rise-mask" data-hero="left" style={{ willChange: 'transform' }}><span className="rise rise-3 italic honey">the sun.</span></span>
           </h1>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '32px', marginTop: '44px' }}>
-            <p className="body-text fade-up delay" style={{ color: 'rgba(242,236,224,0.78)', maxWidth: '40ch' }}>
+            <p className="body-text intro intro-d4" data-hero="zoom" style={{ color: 'rgba(242,236,224,0.78)', maxWidth: '40ch', transformOrigin: 'left center', willChange: 'transform' }}>
               A small bakehouse where bread, pastry and cake are made by hand —
               slow-fermented, seasonal, and never the same loaf twice.
             </p>
-            <div className="fade-up delay" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+            <div className="intro intro-d4" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <Link href="/shop" className="btn btn-honey btn-arrow">
                 Explore the bakehouse
                 <span className="btn-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
@@ -43,7 +37,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSequence>
 
       {/* ── MARQUEE ──────────────────────────────────────── */}
       <div className="dark marquee" style={{ paddingBlock: '22px', borderBottom: '1px solid var(--line-dark)' }}>
@@ -61,7 +55,7 @@ export default function HomePage() {
       </div>
 
       {/* ── STATEMENT ────────────────────────────────────── */}
-      <section className="section wrap">
+      <section id="nav-trigger" className="section wrap">
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', gap: 'clamp(32px,6vw,96px)', alignItems: 'start' }} className="statement-grid">
           <div className="reveal">
             <p className="eyebrow" style={{ marginBottom: '20px' }}>The philosophy</p>
